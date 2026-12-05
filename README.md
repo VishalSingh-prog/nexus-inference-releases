@@ -121,8 +121,9 @@ Nexus native runtime.
 **Its own runtime (experimental)**
 - Nexus Inference includes its own inference engine for Qwen2, Qwen3 and Llama models, with
   compiled kernels for modern processors (AVX2 and AVX-512). It matches llama.cpp's output (98–100%
-  next-token agreement) and, on a plugged-in laptop, runs at about 60–90% of llama.cpp's speed
-  while using less memory on the larger models. It is never chosen automatically; pick it on the
+  next-token agreement). On a plugged-in laptop (Intel Core i5, 11th gen) it reads prompts as fast
+  as llama.cpp or faster (up to 1.8×), writes answers at 86–112% of llama.cpp's speed depending on
+  the model, and uses up to 44% less memory on the larger models. It is never chosen automatically; pick it on the
   Plan page if you're curious.
 
 **Reliable**
@@ -222,7 +223,7 @@ everything, also delete the two folders listed under
 - **Code-signed installers** (no SmartScreen warning) and a **macOS** version.
 - **Text recognition (OCR)** for screenshots and scanned pages.
 - **Speech output (text-to-speech)** with clearly licensed voices.
-- **The Nexus native runtime:** faster prompt processing, more model families (Qwen3.5, Gemma),
+- **The Nexus native runtime:** faster answers on Llama and Qwen3, more model families (Qwen3.5, Gemma),
   batching, and a Vulkan GPU path.
 - **Answer-quality measurements** alongside speed, so the planner can trade speed for quality.
 - **Conversation history** and Markdown rendering in Chat.
