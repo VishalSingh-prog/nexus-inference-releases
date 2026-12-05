@@ -1,0 +1,3 @@
+6388762c93d8bf3e6533930e3185f46f1b7c70cae70bf83a2eb010eab8ea02a2  Nexus-Inference-0.0.1-win-x64-setup.exe
+1443b9f0cdef352157508be8b6531c4717d3d20d4d5e730bf340105533e466cf  Nexus-Inference-0.0.2-win-x64-setup.exe
+7945388bf12d3ed38577eaa719c3b02f97b7760de5374c7fbfed4be9a7b476a0  Nexus-Inference-0.0.3-win-x64-setup.exe
