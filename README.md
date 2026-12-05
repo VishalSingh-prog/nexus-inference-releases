@@ -9,7 +9,8 @@ stays on your computer unless you deliberately allow a cloud provider.
 
 - Windows 10/11 (64-bit). Linux packages are built in testing; macOS is planned.
 - No account and no telemetry. Models and data stay in a folder you control.
-- Free and open models from Hugging Face (Qwen, Llama, SmolVLM, Whisper and more).
+- Free and open models from Hugging Face (Qwen, Llama, Gemma, Phi, SmolVLM, Whisper and more), browsable
+  in the app from trusted publishers, with only security-scanned files offered for download.
 
 This repository holds the installers and this guide. The source code is private.
 
@@ -65,9 +66,9 @@ The app opens on **Set up**:
 1. **Install the llama.cpp runtime.** One click. The app shows the exact file, where it comes from
    and its size first, then downloads it and checks its published checksum.
 2. **Add a model.** Pick a suggested one (a small model such as Qwen2.5-0.5B is a quick start),
-   download another from Hugging Face, or import a `.gguf` file you already have. Every download is listed with its
-   size, source and licence before anything is downloaded, and is checked against the publisher's
-   checksum.
+   browse more in **Library → Discover**, download one by its Hugging Face name, or import a `.gguf`
+   file you already have. Every download is listed with its size, source, licence and security scan
+   before anything is downloaded, and is checked against the publisher's checksum.
 3. **Chat.** Go to Chat and press **Load**. The planner chooses the device and context size from the
    memory that is free right now.
 
@@ -90,6 +91,17 @@ Nexus native runtime.
 - It refuses or warns before a load that would leave your computer short of memory.
 - It learns: real speeds from your own chats improve later plans.
 
+**Discover models (new in 0.0.2)**
+- **Library → Discover** lists open-weight models from organisations Hugging Face has verified
+  (such as unsloth, Microsoft, Google, Mistral AI, NVIDIA and AllenAI), plus a few official lab
+  accounts it has not verified (Qwen, ggml-org, Hugging Face's own model team, IBM Granite), which
+  are labelled. Individual uploaders and gated models are not listed.
+- Each model shows its size, licence, whether it reads images, whether the Nexus native runtime
+  can run it, and whether it fits your computer's memory now (an estimate: the app checks again
+  when you load it). Filters: fits now, verified publishers only, runs on Nexus native, reads images.
+- **Choose file** lists the model's versions with the recommended one first (usually Q4_K_M), each
+  with its size, fit and Hugging Face's security scan.
+
 **Chat**
 - Streaming replies with live speed, a Stop button, and a master system prompt you can edit.
 - Reply length as Low / Medium / High with exact token counts that fit the loaded context, or your
@@ -107,10 +119,11 @@ Nexus native runtime.
   are off by default and need your explicit consent, both in the policy and for each request.
 
 **Its own runtime (experimental)**
-- Nexus Inference includes its own inference engine for Qwen2 and Llama models, with compiled
-  kernels for modern processors (AVX2 and AVX-512). It matches llama.cpp's output (98–99%
-  next-token agreement) and runs at roughly a third to a half of llama.cpp's speed for now, so it is
-  never chosen automatically; pick it on the Plan page if you're curious.
+- Nexus Inference includes its own inference engine for Qwen2, Qwen3 and Llama models, with
+  compiled kernels for modern processors (AVX2 and AVX-512). It matches llama.cpp's output (98–100%
+  next-token agreement) and, on a plugged-in laptop, runs at about 60–90% of llama.cpp's speed
+  while using less memory on the larger models. It is never chosen automatically; pick it on the
+  Plan page if you're curious.
 
 **Reliable**
 - If a model's process crashes, the next message reloads it with the same settings. If the app
@@ -182,6 +195,10 @@ everything, also delete the two folders listed under
   web pages.
 - Downloads happen only after you confirm them, and are checked against their publishers'
   checksums. A model that fails its check is never loaded.
+- A model file is downloaded only if Hugging Face's own security scanners (antivirus, Protect AI
+  and pickle-import checks) mark it **safe**. Files that are flagged, not yet scanned, or whose scan
+  results can't be fetched are refused, with the reason shown. Files that can run code (pickled
+  weights, Python files) are never downloaded.
 - API keys for cloud providers are never stored by the app; it reads them from environment
   variables you set.
 
@@ -205,7 +222,7 @@ everything, also delete the two folders listed under
 - **Code-signed installers** (no SmartScreen warning) and a **macOS** version.
 - **Text recognition (OCR)** for screenshots and scanned pages.
 - **Speech output (text-to-speech)** with clearly licensed voices.
-- **The Nexus native runtime:** faster kernels (reading 5-bit weights directly, multi-row
-  products), more model families, batching, and a Vulkan GPU path.
+- **The Nexus native runtime:** faster prompt processing, more model families (Qwen3.5, Gemma),
+  batching, and a Vulkan GPU path.
 - **Answer-quality measurements** alongside speed, so the planner can trade speed for quality.
 - **Conversation history** and Markdown rendering in Chat.
